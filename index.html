@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Unofficial Unofficial Pittsburgh Restaurant Compendium</title>
+    
+    <!-- Pico CSS for clean, minimal styling -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    
+    <style>
+        :root {
+            --primary: #FFB612;  /* Pittsburgh gold/yellow */
+            --primary-dark: #F2A900;
+            --secondary: #000000;  /* Pittsburgh black */
+            --bg-light: #FFF8E7;  /* Light yellow tint */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+        }
+        
+        body {
+            padding-top: 2rem;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFFFFF 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+        }
+        
+        h1 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0px var(--primary);
+        }
+        
+        h2 {
+            color: var(--secondary);
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+        
+        .quote {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+            border: 3px solid var(--primary);
+        }
+        
+        .quote-author {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .rating {
+            white-space: nowrap;
+        }
+        
+        .neighborhood-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--secondary);
+            color: var(--primary);
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: bold;
+            border: 1px solid var(--primary);
+        }
+        
+        .price {
+            color: var(--secondary);
+            font-weight: bold;
+            background: var(--primary);
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.2rem;
+        }
+        
+        table {
+            font-size: 0.95rem;
+        }
+        
+        thead {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+        
+        .maps-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .maps-link:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        .dataTables_wrapper .dataTables_filter {
+            margin-bottom: 1rem;
+        }
+        
+        .dataTables_wrapper .dataTables_filter input {
+            border: 2px solid var(--primary);
+        }
+        
+        .notes {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .intro {
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--primary);
+        }
+        
+        /* Mobile responsive styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .intro {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            /* Hide less important columns on mobile */
+            #restaurantTable th:nth-child(5),
+            #restaurantTable td:nth-child(5) {
+                display: none;
+            }
+            
+            /* Make table more compact */
+            table {
+                font-size: 0.8rem;
+            }
+            
+            .notes {
+                max-width: 150px;
+                white-space: normal;
+                line-height: 1.2;
+            }
+            
+            .neighborhood-badge {
+                font-size: 0.7rem;
+                padding: 0.15rem 0.3rem;
+            }
+            
+            .maps-link {
+                font-size: 0.8rem;
+            }
+            
+            /* DataTables mobile adjustments */
+            .dataTables_wrapper .dataTables_filter input {
+                width: 150px;
+                font-size: 0.9rem;
+            }
+            
+            .dataTables_wrapper .dataTables_length select {
+                font-size: 0.9rem;
+            }
+            
+            .dataTables_wrapper .dataTables_info {
+                font-size: 0.8rem;
+            }
+            
+            /* Want to Try list mobile */
+            #wantToTryList {
+                column-count: 1 !important;
+            }
+            
+            #wantToTryList label {
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* Even more compact for very small screens */
+            h1 {
+                font-size: 1.25rem;
+            }
+            
+            /* Hide cuisine column on very small screens */
+            #restaurantTable th:nth-child(3),
+            #restaurantTable td:nth-child(3) {
+                display: none;
+            }
+            
+            .notes {
+                max-width: 120px;
+            }
+            
+            /* Stack DataTables controls vertically */
+            .dataTables_wrapper .dataTables_length,
+            .dataTables_wrapper .dataTables_filter {
+                float: none;
+                text-align: left;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>The Unofficial Unofficial Pittsburgh Restaurant Compendium</h1>
+            <p class="subtitle">A personal journey through Pittsburgh's culinary landscape</p>
+        </header>
+        
+        <div class="quote">
+            "Everything I got is a yellow, black"
+            <div class="quote-author">- Wiz Khalifa, "Black and Yellow"</div>
+        </div>
+        
+        <div class="intro">
+            <p>Welcome to my personal ratings and reviews of Pittsburgh restaurants. Unlike the <a href="https://clementfung.me/pittsburgh-restaurants.html" target="_blank">"official unofficial" guide</a>, this is just one person's opinions gathered from eating around the city. Click any column to sort, or use the search box to filter.</p>
+        </div>
+        
+        <table id="restaurantTable" class="table table-striped" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Restaurant</th>
+                    <th>Neighborhood</th>
+                    <th>Cuisine</th>
+                    <th>Rating</th>
+                    <th>Price</th>
+                    <th>Notes</th>
+                    <th>Map</th>
+                </tr>
+            </thead>
+            <tbody id="restaurantData">
+                <!-- Data will be inserted here by JavaScript -->
+            </tbody>
+        </table>
+        
+        <section style="margin-top: 3rem;">
+            <h2>📝 Want to Try</h2>
+            <p style="color: var(--secondary); font-style: italic;">Places on my Pittsburgh dining bucket list</p>
+            <div id="wantToTryList" style="column-count: 2; column-gap: 2rem;">
+                <!-- Want to try list will be inserted here by JavaScript -->
+            </div>
+        </section>
+    </main>
+    
+    <!-- jQuery (required for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    
+    <script>
+        // Restaurant data - add your restaurants here!
+        const restaurants = [
+            {
+                name: "Udipi Cafe",
+                neighborhood: "Monroeville",
+                cuisine: "Indian (South)",
+                rating: 4,
+                price: "$$",
+                notes: "Excellent dosas and authentic South Indian vegetarian food. Try the masala dosa!",
+                googleMaps: "https://maps.app.goo.gl/9jxQPzT5H8KvZzJe8"
+            },
+            {
+                name: "Areppas",
+                neighborhood: "Lawrenceville",
+                cuisine: "Venezuelan",
+                rating: 5,
+                price: "$$",
+                notes: "Amazing arepas! The Reina Pepiada is a must-try. Great vegetarian options too.",
+                googleMaps: "https://maps.app.goo.gl/YpQ5xVNtBJZwvhNH9"
+            },
+            {
+                name: "Mercurio's",
+                neighborhood: "Shadyside",
+                cuisine: "Italian",
+                rating: 4,
+                price: "$$$",
+                notes: "Upscale Italian with great pizzas and gelato. Perfect for a nice dinner out.",
+                googleMaps: "https://maps.app.goo.gl/6kKwC5ZzFNXa5S3o9"
+            },
+            {
+                name: "Cambodican Kitchen",
+                neighborhood: "Lawrenceville",
+                cuisine: "Cambodian",
+                rating: 5,
+                price: "$$",
+                notes: "Unique Cambodian flavors you can't find elsewhere in Pittsburgh. Try the amok!",
+                googleMaps: "https://maps.app.goo.gl/2YHrSHFpUNP1HLNN8"
+            },
+            {
+                name: "The Broth Bar",
+                neighborhood: "North Side",
+                cuisine: "Ramen/Japanese",
+                rating: 4,
+                price: "$$",
+                notes: "Solid ramen spot with good broth options. The tonkotsu is rich and flavorful.",
+                googleMaps: "https://maps.app.goo.gl/HqYvE3uJ8sRKsqCr5"
+            },
+            // Add more restaurants here following the same format
+            {
+                name: "Gaucho Parrilla Argentina",
+                neighborhood: "Strip District",
+                cuisine: "Argentinian",
+                rating: 4,
+                price: "$$$",
+                notes: "Great steaks and empanadas. Wood-fired grill makes all the difference.",
+                googleMaps: "https://maps.app.goo.gl/example1"
+            },
+            {
+                name: "Noodlehead",
+                neighborhood: "Shadyside",
+                cuisine: "Thai",
+                rating: 4,
+                price: "$$",
+                notes: "Street-style Thai noodles. Cash only! Long wait but worth it.",
+                googleMaps: "https://maps.app.goo.gl/example2"
+            },
+            {
+                name: "Primanti Bros",
+                neighborhood: "Strip District",
+                cuisine: "American",
+                rating: 3,
+                price: "$",
+                notes: "Pittsburgh classic. Get the sandwich with fries and coleslaw on it.",
+                googleMaps: "https://maps.app.goo.gl/example3"
+            },
+            {
+                name: "Apteka",
+                neighborhood: "Bloomfield",
+                cuisine: "Vegan/Polish",
+                rating: 5,
+                price: "$$$",
+                notes: "Incredible vegan Eastern European food. Creative and delicious.",
+                googleMaps: "https://maps.app.goo.gl/example4"
+            },
+            {
+                name: "Salem's Market & Grill",
+                neighborhood: "Strip District",
+                cuisine: "Middle Eastern",
+                rating: 4,
+                price: "$",
+                notes: "Best falafel in the city. Great for quick lunch.",
+                googleMaps: "https://maps.app.goo.gl/example5"
+            },
+            {
+                name: "Chengdu Gourmet",
+                neighborhood: "Squirrel Hill",
+                cuisine: "Chinese (Sichuan)",
+                rating: 5,
+                price: "$$",
+                notes: "Authentic Sichuan cuisine. Very spicy - you've been warned!",
+                googleMaps: "https://maps.app.goo.gl/example6"
+            }
+        ];
+        
+        // Want to Try list - restaurants to visit in the future
+        const wantToTry = [
+            { name: "Morcilla", neighborhood: "Lawrenceville", cuisine: "Spanish", price: "$$$" },
+            { name: "Gi-Jin", neighborhood: "East Liberty", cuisine: "Japanese", price: "$$$" },
+            { name: "DiAnoia's Eatery", neighborhood: "Strip District", cuisine: "Italian", price: "$$$" },
+            { name: "Umami", neighborhood: "Lawrenceville", cuisine: "Japanese", price: "$$$" },
+            { name: "Dish Osteria", neighborhood: "South Side", cuisine: "Italian", price: "$$$" },
+            { name: "Kaya", neighborhood: "Strip District", cuisine: "Caribbean", price: "$$" },
+            { name: "Teppanyaki Kyoto", neighborhood: "Highland Park", cuisine: "Japanese", price: "$$$" },
+            { name: "Soba", neighborhood: "Garfield", cuisine: "Pan-Asian", price: "$$" },
+            { name: "Piccolo Forno", neighborhood: "Lawrenceville", cuisine: "Italian", price: "$$" },
+            { name: "The Vandal", neighborhood: "Lawrenceville", cuisine: "Eastern European", price: "$$" },
+            { name: "Whitfield", neighborhood: "East Liberty", cuisine: "American", price: "$$$" },
+            { name: "Poulet Bleu", neighborhood: "Lawrenceville", cuisine: "French", price: "$$" },
+            { name: "Tako", neighborhood: "Downtown", cuisine: "Mexican/Japanese", price: "$$" },
+            { name: "Spork", neighborhood: "Bloomfield", cuisine: "American", price: "$$" },
+            { name: "Butterjoint", neighborhood: "Oakland", cuisine: "American", price: "$$$" }
+        ];
+        
+        // Function to generate star rating
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                if (i < rating) {
+                    stars += '⭐';
+                } else {
+                    stars += '☆';
+                }
+            }
+            return `<span class="rating">${stars}</span>`;
+        }
+        
+        // Function to generate neighborhood badge
+        function generateNeighborhoodBadge(neighborhood) {
+            const colors = {
+                'Lawrenceville': '#e95420',
+                'Shadyside': '#5e2750',
+                'Strip District': '#0e8420',
+                'Squirrel Hill': '#2e3436',
+                'Bloomfield': '#3465a4',
+                'Oakland': '#75507b',
+                'Monroeville': '#c4a000',
+                'Downtown': '#ce5c00',
+                'East Liberty': '#4e9a06'
+            };
+            
+            const color = colors[neighborhood] || '#888';
+            return `<span class="neighborhood-badge" style="background: ${color}">${neighborhood}</span>`;
+        }
+        
+        // Populate table with restaurant data
+        function populateTable() {
+            const tbody = document.getElementById('restaurantData');
+            tbody.innerHTML = '';
+            
+            restaurants.forEach(restaurant => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${restaurant.name}</strong></td>
+                    <td>${generateNeighborhoodBadge(restaurant.neighborhood)}</td>
+                    <td>${restaurant.cuisine}</td>
+                    <td>${generateStars(restaurant.rating)}</td>
+                    <td><span class="price">${restaurant.price}</span></td>
+                    <td class="notes">${restaurant.notes}</td>
+                    <td><a href="${restaurant.googleMaps}" target="_blank" class="maps-link">📍 Map</a></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Populate Want to Try list
+        function populateWantToTryList() {
+            const listContainer = document.getElementById('wantToTryList');
+            listContainer.innerHTML = '';
+            
+            // Sort by neighborhood for better organization
+            const sortedWantToTry = [...wantToTry].sort((a, b) => 
+                a.neighborhood.localeCompare(b.neighborhood)
+            );
+            
+            sortedWantToTry.forEach(restaurant => {
+                const item = document.createElement('div');
+                item.style.marginBottom = '0.5rem';
+                item.style.breakInside = 'avoid';
+                item.innerHTML = `
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" style="margin-right: 0.5rem;">
+                        <span>
+                            <strong>${restaurant.name}</strong> 
+                            <span style="color: var(--secondary);">
+                                (${restaurant.neighborhood}) - ${restaurant.cuisine} - ${restaurant.price}
+                            </span>
+                        </span>
+                    </label>
+                `;
+                listContainer.appendChild(item);
+            });
+        }
+        
+        // Initialize table
+        document.addEventListener('DOMContentLoaded', function() {
+            populateTable();
+            populateWantToTryList();
+            
+            // Initialize DataTables for sorting and searching
+            $('#restaurantTable').DataTable({
+                pageLength: 25,
+                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
+                order: [[3, 'desc']], // Sort by rating by default
+                responsive: true,
+                language: {
+                    search: "Search restaurants:",
+                    lengthMenu: "Show _MENU_ restaurants",
+                    info: "Showing _START_ to _END_ of _TOTAL_ restaurants",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
