@@ -23,7 +23,7 @@
         }
         
         body {
-            padding-top: 2rem;
+            padding-top: 1rem;
             background: linear-gradient(135deg, #FFF8E7 0%, #FFFFFF 100%);
             min-height: 100vh;
         }
@@ -34,8 +34,9 @@
         
         h1 {
             color: var(--secondary);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
             text-shadow: 2px 2px 0px var(--primary);
+            font-size: 1.75rem;
         }
         
         h2 {
@@ -44,25 +45,26 @@
         
         .subtitle {
             color: var(--text-secondary);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
             font-style: italic;
+            font-size: 0.9rem;
         }
         
         .quote {
             background: var(--secondary);
             color: var(--primary);
-            padding: 1rem 1.5rem;
+            padding: 0.5rem 1rem;
             border-radius: 0.5rem;
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
             font-weight: bold;
             text-align: center;
-            border: 3px solid var(--primary);
+            border: 2px solid var(--primary);
         }
         
         .quote-author {
-            font-size: 0.9rem;
-            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
             opacity: 0.9;
         }
         
@@ -130,10 +132,11 @@
         
         .intro {
             background: var(--bg-light);
-            padding: 1rem;
+            padding: 0.5rem 0.75rem;
             border-radius: 0.5rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
             border: 2px solid var(--primary);
+            font-size: 0.9rem;
         }
         
         /* Mobile responsive styles */
@@ -249,33 +252,30 @@
     <main class="container">
         <header>
             <h1>The Unofficial Unofficial Pittsburgh Restaurant Compendium</h1>
-            <p class="subtitle">A personal journey through Pittsburgh's culinary landscape</p>
+            <p class="subtitle">A personal journey through Pittsburgh's culinary landscape. Inspired by the <a href="https://clementfung.me/pittsburgh-restaurants.html" target="_blank" style="color: var(--text-secondary); text-decoration: underline;">'official unofficial' guide</a>.</p>
         </header>
         
-        <div class="quote">
-            "Reppin' my town, when you see me, you know everything. Black and yellow, black and yellow, black and yellow, black and yellow"
-            <div class="quote-author">- Wiz Khalifa, "Black and Yellow"</div>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <div class="quote" style="flex: 1; margin-bottom: 0; padding: 0.25rem 0.5rem; font-size: 0.8rem;">
+                "Black and yellow, black and yellow" - Wiz
+            </div>
+            <div class="quote" style="flex: 1; margin-bottom: 0; padding: 0.25rem 0.5rem; font-size: 0.8rem; background: var(--bg-light); color: var(--secondary); border-color: var(--secondary);">
+                "I do not change tiers upon request ;)" - <a href="https://clementfung.me/pittsburgh-restaurants.html" target="_blank" style="color: var(--secondary); text-decoration: underline;">Clement</a>
+            </div>
         </div>
         
-        <div class="quote" style="margin-top: 1rem; background: var(--bg-light); color: var(--secondary); border-color: var(--secondary);">
-            "Although some have tried, I do not change tiers upon request ;)"
-            <div class="quote-author" style="color: var(--text-secondary);">- Clement Fung</div>
-        </div>
-        
-        <div class="intro">
-            <p>Welcome to my personal ratings and reviews of Pittsburgh restaurants. Unlike the <a href="https://clementfung.me/pittsburgh-restaurants.html" target="_blank">"official unofficial" guide</a>, this is just one person's opinions gathered from eating around the city. Click any column to sort, or use the search box to filter.</p>
-        </div>
-        
-        <details style="margin-bottom: 2rem; background: var(--bg-light); padding: 1rem; border-radius: 0.5rem; border: 2px solid var(--primary);">
-            <summary style="cursor: pointer; font-weight: bold; color: var(--secondary);">📊 Tier System Explained</summary>
-            <div style="margin-top: 1rem;">
-                <p style="margin-bottom: 0.5rem;"><strong>⭐⭐⭐⭐⭐ [S-Tier]:</strong> The place really stands out. It's a place Pittsburgh should be proud of.</p>
-                <p style="margin-bottom: 0.5rem;"><strong>⭐⭐⭐⭐☆ [A-Tier]:</strong> I'd happily go here most days and would recommend it to friends.</p>
-                <p style="margin-bottom: 0.5rem;"><strong>⭐⭐⭐☆☆ [B-Tier]:</strong> Place is solid. I would go, but I'm not particularly enthusiastic.</p>
-                <p style="margin-bottom: 0.5rem;"><strong>⭐⭐☆☆☆ [C-Tier]:</strong> Place is fine, a bit inconsistent. Give or take.</p>
-                <p style="margin-bottom: 0.5rem;"><strong>⭐☆☆☆☆ [D-Tier]:</strong> I generally wouldn't go here again and would argue against it. Peer-pressure required.</p>
+        <details style="margin-bottom: 0.75rem; background: var(--bg-light); padding: 0.3rem 0.5rem; border-radius: 0.3rem; border: 1px solid var(--primary);">
+            <summary style="cursor: pointer; font-size: 0.85rem; color: var(--secondary);">📊 Tier System</summary>
+            <div style="margin-top: 0.3rem; font-size: 0.75rem; line-height: 1.2;">
+                <span><strong>S:</strong> Pittsburgh pride</span> •
+                <span><strong>A:</strong> Happily recommend</span> •
+                <span><strong>B:</strong> Solid</span> •
+                <span><strong>C:</strong> Inconsistent</span> •
+                <span><strong>D:</strong> Wouldn't return</span>
             </div>
         </details>
+        
+        <input type="text" id="customSearch" placeholder="🔍 Search restaurants..." style="width: 100%; padding: 0.3rem 0.5rem; margin-bottom: 0.5rem; border: 1px solid var(--primary); border-radius: 0.3rem; font-size: 0.85rem;">
         
         <table id="restaurantTable" class="table table-striped" style="width:100%">
             <thead>
@@ -400,13 +400,22 @@
                 price: "$",
                 notes: "Candidate for world's best soft serve.",
                 googleMaps: "https://www.google.com/maps/search/Page's+Dairy+Mart+Pittsburgh"
+            },
+            {
+                name: "Chaykhana Pittsburgh",
+                neighborhood: "West End",
+                cuisine: "Uzbeki",
+                tier: "S",
+                price: "$$",
+                notes: "Hard to find Uzbeki food like this nationwide.",
+                googleMaps: "https://maps.app.goo.gl/kF2apHMUgrynnd6t7"
             }
             // Add more restaurants you've visited here
         ];
         
         // Want to Try list - restaurants to visit in the future
         const wantToTry = [
-            { name: "Fet and Fisk", neighborhood: "Lawrenceville", cuisine: "Nordic", price: "$$$" },
+            { name: "Fet and Fisk", neighborhood: "Bloomfield", cuisine: "Nordic", price: "$$$" },
             { name: "Dish Osteria", neighborhood: "South Side", cuisine: "Italian", price: "$$$" },
             { name: "Lorelei", neighborhood: "East Liberty", cuisine: "German", price: "$$" }
         ];
@@ -460,7 +469,7 @@
                     <td>${generateTierBadge(restaurant.tier)}</td>
                     <td><span class="price">${restaurant.price}</span></td>
                     <td class="notes">${restaurant.notes}</td>
-                    <td><a href="${restaurant.googleMaps}" target="_blank" class="maps-link">📍 Map</a></td>
+                    <td><a href="${restaurant.googleMaps}" target="_blank" class="maps-link">📍</a></td>
                 `;
                 tbody.appendChild(row);
             });
@@ -501,10 +510,14 @@
             populateWantToTryList();
             
             // Initialize DataTables for sorting and searching
-            $('#restaurantTable').DataTable({
-                pageLength: 25,
-                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
+            var table = $('#restaurantTable').DataTable({
+                pageLength: -1, // Show all entries
+                lengthChange: false, // Hide the length menu
+                searching: true, // Enable search functionality
+                dom: 'rt', // Only show table, hide default search
                 order: [[3, 'asc']], // Sort by tier by default (S -> A -> B -> C -> D)
+                paging: false, // Disable pagination
+                info: false, // Hide info text
                 responsive: {
                     details: {
                         type: 'column',
@@ -546,6 +559,11 @@
                         previous: "Previous"
                     }
                 }
+            });
+            
+            // Connect custom search bar to DataTable
+            $('#customSearch').on('keyup', function() {
+                table.search(this.value).draw();
             });
         });
     </script>
