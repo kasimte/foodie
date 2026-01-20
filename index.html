@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
     
     <!-- DataTables CSS -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
     
     <style>
         :root {
@@ -90,6 +91,12 @@
         
         table {
             font-size: 0.95rem;
+            width: 100% !important;
+        }
+        
+        /* Force table to be responsive */
+        .dataTables_wrapper {
+            overflow-x: auto;
         }
         
         thead {
@@ -137,10 +144,16 @@
             
             h1 {
                 font-size: 1.5rem;
+                text-shadow: 1px 1px 0px var(--primary);
             }
             
             .subtitle {
                 font-size: 0.9rem;
+            }
+            
+            .quote {
+                font-size: 0.95rem;
+                padding: 0.75rem 1rem;
             }
             
             .intro {
@@ -148,43 +161,53 @@
                 font-size: 0.9rem;
             }
             
-            /* Hide less important columns on mobile */
-            #restaurantTable th:nth-child(5),
-            #restaurantTable td:nth-child(5) {
-                display: none;
-            }
-            
             /* Make table more compact */
             table {
-                font-size: 0.8rem;
+                font-size: 0.75rem !important;
             }
             
             .notes {
-                max-width: 150px;
+                max-width: 120px;
                 white-space: normal;
                 line-height: 1.2;
+                font-size: 0.7rem;
             }
             
             .neighborhood-badge {
-                font-size: 0.7rem;
-                padding: 0.15rem 0.3rem;
+                font-size: 0.65rem;
+                padding: 0.1rem 0.25rem;
             }
             
             .maps-link {
-                font-size: 0.8rem;
+                font-size: 0.7rem;
+            }
+            
+            .price {
+                font-size: 0.7rem;
+                padding: 0.05rem 0.2rem;
             }
             
             /* DataTables mobile adjustments */
+            .dataTables_wrapper {
+                font-size: 0.8rem;
+            }
+            
             .dataTables_wrapper .dataTables_filter input {
-                width: 150px;
-                font-size: 0.9rem;
+                width: 120px;
+                font-size: 0.85rem;
+                padding: 0.25rem;
             }
             
             .dataTables_wrapper .dataTables_length select {
-                font-size: 0.9rem;
+                font-size: 0.85rem;
+                padding: 0.25rem;
             }
             
             .dataTables_wrapper .dataTables_info {
+                font-size: 0.75rem;
+            }
+            
+            .dataTables_wrapper .dataTables_paginate {
                 font-size: 0.8rem;
             }
             
@@ -194,24 +217,22 @@
             }
             
             #wantToTryList label {
-                font-size: 0.85rem;
+                font-size: 0.8rem;
             }
         }
         
         @media (max-width: 480px) {
             /* Even more compact for very small screens */
             h1 {
-                font-size: 1.25rem;
+                font-size: 1.1rem;
             }
             
-            /* Hide cuisine column on very small screens */
-            #restaurantTable th:nth-child(3),
-            #restaurantTable td:nth-child(3) {
-                display: none;
+            table {
+                font-size: 0.7rem !important;
             }
             
             .notes {
-                max-width: 120px;
+                max-width: 100px;
             }
             
             /* Stack DataTables controls vertically */
@@ -232,13 +253,29 @@
         </header>
         
         <div class="quote">
-            "Everything I got is a yellow, black"
+            "Reppin' my town, when you see me, you know everything. Black and yellow, black and yellow, black and yellow, black and yellow"
             <div class="quote-author">- Wiz Khalifa, "Black and Yellow"</div>
+        </div>
+        
+        <div class="quote" style="margin-top: 1rem; background: var(--bg-light); color: var(--secondary); border-color: var(--secondary);">
+            "Although some have tried, I do not change tiers upon request ;)"
+            <div class="quote-author" style="color: var(--text-secondary);">- Clement Fung</div>
         </div>
         
         <div class="intro">
             <p>Welcome to my personal ratings and reviews of Pittsburgh restaurants. Unlike the <a href="https://clementfung.me/pittsburgh-restaurants.html" target="_blank">"official unofficial" guide</a>, this is just one person's opinions gathered from eating around the city. Click any column to sort, or use the search box to filter.</p>
         </div>
+        
+        <details style="margin-bottom: 2rem; background: var(--bg-light); padding: 1rem; border-radius: 0.5rem; border: 2px solid var(--primary);">
+            <summary style="cursor: pointer; font-weight: bold; color: var(--secondary);">📊 Tier System Explained</summary>
+            <div style="margin-top: 1rem;">
+                <p style="margin-bottom: 0.5rem;"><strong>⭐⭐⭐⭐⭐ [S-Tier]:</strong> The place really stands out. It's a place Pittsburgh should be proud of.</p>
+                <p style="margin-bottom: 0.5rem;"><strong>⭐⭐⭐⭐☆ [A-Tier]:</strong> I'd happily go here most days and would recommend it to friends.</p>
+                <p style="margin-bottom: 0.5rem;"><strong>⭐⭐⭐☆☆ [B-Tier]:</strong> Place is solid. I would go, but I'm not particularly enthusiastic.</p>
+                <p style="margin-bottom: 0.5rem;"><strong>⭐⭐☆☆☆ [C-Tier]:</strong> Place is fine, a bit inconsistent. Give or take.</p>
+                <p style="margin-bottom: 0.5rem;"><strong>⭐☆☆☆☆ [D-Tier]:</strong> I generally wouldn't go here again and would argue against it. Peer-pressure required.</p>
+            </div>
+        </details>
         
         <table id="restaurantTable" class="table table-striped" style="width:100%">
             <thead>
@@ -246,7 +283,7 @@
                     <th>Restaurant</th>
                     <th>Neighborhood</th>
                     <th>Cuisine</th>
-                    <th>Rating</th>
+                    <th>Tier</th>
                     <th>Price</th>
                     <th>Notes</th>
                     <th>Map</th>
@@ -271,142 +308,124 @@
     
     <!-- DataTables JS -->
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
     
     <script>
-        // Restaurant data - add your restaurants here!
+        // Restaurant data - YOUR VISITED RESTAURANTS
+        // Tier System (from Clement Fung's guide):
+        // S-Tier: The place really stands out. It's a place Pittsburgh should be proud of.
+        // A-Tier: I'd happily go here most days and would recommend it to friends.
+        // B-Tier: Place is solid. I would go, but I'm not particularly enthusiastic.
+        // C-Tier: Place is fine, a bit inconsistent. Give or take.
+        // D-Tier: I generally wouldn't go here again and would argue against it.
+        
         const restaurants = [
             {
                 name: "Udipi Cafe",
                 neighborhood: "Monroeville",
                 cuisine: "Indian (South)",
-                rating: 4,
+                tier: "A",
                 price: "$$",
-                notes: "Excellent dosas and authentic South Indian vegetarian food. Try the masala dosa!",
-                googleMaps: "https://maps.app.goo.gl/9jxQPzT5H8KvZzJe8"
+                notes: "Try the Mysore Masala Dosa",
+                googleMaps: "https://www.google.com/maps/search/Udipi+Cafe+Monroeville+Pittsburgh"
             },
             {
-                name: "Areppas",
-                neighborhood: "Lawrenceville",
+                name: "Arepittas",
+                neighborhood: "Downtown",
                 cuisine: "Venezuelan",
-                rating: 5,
-                price: "$$",
-                notes: "Amazing arepas! The Reina Pepiada is a must-try. Great vegetarian options too.",
-                googleMaps: "https://maps.app.goo.gl/YpQ5xVNtBJZwvhNH9"
+                tier: "A",
+                price: "$",
+                notes: "",
+                googleMaps: "https://www.google.com/maps/search/Arepittas+Downtown+Pittsburgh"
             },
             {
                 name: "Mercurio's",
                 neighborhood: "Shadyside",
                 cuisine: "Italian",
-                rating: 4,
-                price: "$$$",
-                notes: "Upscale Italian with great pizzas and gelato. Perfect for a nice dinner out.",
-                googleMaps: "https://maps.app.goo.gl/6kKwC5ZzFNXa5S3o9"
+                tier: "S",
+                price: "$$",
+                notes: "Pistachio gelato is something else.",
+                googleMaps: "https://www.google.com/maps/search/Mercurio's+Shadyside+Pittsburgh"
             },
             {
                 name: "Cambodican Kitchen",
-                neighborhood: "Lawrenceville",
+                neighborhood: "South Side",
                 cuisine: "Cambodian",
-                rating: 5,
+                tier: "A",
                 price: "$$",
-                notes: "Unique Cambodian flavors you can't find elsewhere in Pittsburgh. Try the amok!",
-                googleMaps: "https://maps.app.goo.gl/2YHrSHFpUNP1HLNN8"
+                notes: "Cah koh is a rare find.",
+                googleMaps: "https://www.google.com/maps/search/Cambodican+Kitchen+South+Side+Pittsburgh"
             },
             {
-                name: "The Broth Bar",
-                neighborhood: "North Side",
-                cuisine: "Ramen/Japanese",
-                rating: 4,
-                price: "$$",
-                notes: "Solid ramen spot with good broth options. The tonkotsu is rich and flavorful.",
-                googleMaps: "https://maps.app.goo.gl/HqYvE3uJ8sRKsqCr5"
-            },
-            // Add more restaurants here following the same format
-            {
-                name: "Gaucho Parrilla Argentina",
-                neighborhood: "Strip District",
-                cuisine: "Argentinian",
-                rating: 4,
-                price: "$$$",
-                notes: "Great steaks and empanadas. Wood-fired grill makes all the difference.",
-                googleMaps: "https://maps.app.goo.gl/example1"
+                name: "Brothmonger",
+                neighborhood: "Bloomfield",
+                cuisine: "Soups",
+                tier: "S",
+                price: "$",
+                notes: "Vegan white bean soup was incredible. Tomato Pie is what Chicago Pizza should be.",
+                googleMaps: "https://www.google.com/maps/search/Brothmonger+Bloomfield+Pittsburgh"
             },
             {
                 name: "Noodlehead",
                 neighborhood: "Shadyside",
                 cuisine: "Thai",
-                rating: 4,
+                tier: "A",
                 price: "$$",
-                notes: "Street-style Thai noodles. Cash only! Long wait but worth it.",
-                googleMaps: "https://maps.app.goo.gl/example2"
-            },
-            {
-                name: "Primanti Bros",
-                neighborhood: "Strip District",
-                cuisine: "American",
-                rating: 3,
-                price: "$",
-                notes: "Pittsburgh classic. Get the sandwich with fries and coleslaw on it.",
-                googleMaps: "https://maps.app.goo.gl/example3"
+                notes: "According to Milind, from the same chef of the fancy Lawrenceville place",
+                googleMaps: "https://www.google.com/maps/search/Noodlehead+Shadyside+Pittsburgh"
             },
             {
                 name: "Apteka",
                 neighborhood: "Bloomfield",
-                cuisine: "Vegan/Polish",
-                rating: 5,
+                cuisine: "Vegan",
+                tier: "S",
                 price: "$$$",
-                notes: "Incredible vegan Eastern European food. Creative and delicious.",
-                googleMaps: "https://maps.app.goo.gl/example4"
+                notes: "Great vibe",
+                googleMaps: "https://www.google.com/maps/search/Apteka+Bloomfield+Pittsburgh"
             },
             {
-                name: "Salem's Market & Grill",
-                neighborhood: "Strip District",
-                cuisine: "Middle Eastern",
-                rating: 4,
-                price: "$",
-                notes: "Best falafel in the city. Great for quick lunch.",
-                googleMaps: "https://maps.app.goo.gl/example5"
-            },
-            {
-                name: "Chengdu Gourmet",
+                name: "StuntPig",
                 neighborhood: "Squirrel Hill",
-                cuisine: "Chinese (Sichuan)",
-                rating: 5,
-                price: "$$",
-                notes: "Authentic Sichuan cuisine. Very spicy - you've been warned!",
-                googleMaps: "https://maps.app.goo.gl/example6"
+                cuisine: "Sandwiches",
+                tier: "A",
+                price: "$",
+                notes: "Good sandwiches, but can be greasy!",
+                googleMaps: "https://www.google.com/maps/search/StuntPig+Squirrel+Hill+Pittsburgh"
+            },
+            {
+                name: "Page's Dairy Mart",
+                neighborhood: "East Carson",
+                cuisine: "Ice Cream/American",
+                tier: "S",
+                price: "$",
+                notes: "Candidate for world's best soft serve.",
+                googleMaps: "https://www.google.com/maps/search/Page's+Dairy+Mart+Pittsburgh"
             }
+            // Add more restaurants you've visited here
         ];
         
         // Want to Try list - restaurants to visit in the future
         const wantToTry = [
-            { name: "Morcilla", neighborhood: "Lawrenceville", cuisine: "Spanish", price: "$$$" },
-            { name: "Gi-Jin", neighborhood: "East Liberty", cuisine: "Japanese", price: "$$$" },
-            { name: "DiAnoia's Eatery", neighborhood: "Strip District", cuisine: "Italian", price: "$$$" },
-            { name: "Umami", neighborhood: "Lawrenceville", cuisine: "Japanese", price: "$$$" },
+            { name: "Fet and Fisk", neighborhood: "Lawrenceville", cuisine: "Nordic", price: "$$$" },
             { name: "Dish Osteria", neighborhood: "South Side", cuisine: "Italian", price: "$$$" },
-            { name: "Kaya", neighborhood: "Strip District", cuisine: "Caribbean", price: "$$" },
-            { name: "Teppanyaki Kyoto", neighborhood: "Highland Park", cuisine: "Japanese", price: "$$$" },
-            { name: "Soba", neighborhood: "Garfield", cuisine: "Pan-Asian", price: "$$" },
-            { name: "Piccolo Forno", neighborhood: "Lawrenceville", cuisine: "Italian", price: "$$" },
-            { name: "The Vandal", neighborhood: "Lawrenceville", cuisine: "Eastern European", price: "$$" },
-            { name: "Whitfield", neighborhood: "East Liberty", cuisine: "American", price: "$$$" },
-            { name: "Poulet Bleu", neighborhood: "Lawrenceville", cuisine: "French", price: "$$" },
-            { name: "Tako", neighborhood: "Downtown", cuisine: "Mexican/Japanese", price: "$$" },
-            { name: "Spork", neighborhood: "Bloomfield", cuisine: "American", price: "$$" },
-            { name: "Butterjoint", neighborhood: "Oakland", cuisine: "American", price: "$$$" }
+            { name: "Lorelei", neighborhood: "East Liberty", cuisine: "German", price: "$$" }
         ];
         
-        // Function to generate star rating
-        function generateStars(rating) {
-            let stars = '';
-            for (let i = 0; i < 5; i++) {
-                if (i < rating) {
-                    stars += '⭐';
-                } else {
-                    stars += '☆';
-                }
-            }
-            return `<span class="rating">${stars}</span>`;
+        // Function to generate tier badge with stars
+        function generateTierBadge(tier) {
+            const tierMap = {
+                'S': { stars: '⭐⭐⭐⭐⭐', color: '#FFB612', label: 'S-Tier' },
+                'A': { stars: '⭐⭐⭐⭐☆', color: '#4CAF50', label: 'A-Tier' },
+                'B': { stars: '⭐⭐⭐☆☆', color: '#2196F3', label: 'B-Tier' },
+                'C': { stars: '⭐⭐☆☆☆', color: '#FF9800', label: 'C-Tier' },
+                'D': { stars: '⭐☆☆☆☆', color: '#f44336', label: 'D-Tier' }
+            };
+            
+            const tierInfo = tierMap[tier] || tierMap['C'];
+            return `<span class="rating" title="${tierInfo.label}">
+                ${tierInfo.stars}
+                <span style="color: ${tierInfo.color}; font-weight: bold; font-size: 0.85em;">[${tier}]</span>
+            </span>`;
         }
         
         // Function to generate neighborhood badge
@@ -438,7 +457,7 @@
                     <td><strong>${restaurant.name}</strong></td>
                     <td>${generateNeighborhoodBadge(restaurant.neighborhood)}</td>
                     <td>${restaurant.cuisine}</td>
-                    <td>${generateStars(restaurant.rating)}</td>
+                    <td>${generateTierBadge(restaurant.tier)}</td>
                     <td><span class="price">${restaurant.price}</span></td>
                     <td class="notes">${restaurant.notes}</td>
                     <td><a href="${restaurant.googleMaps}" target="_blank" class="maps-link">📍 Map</a></td>
@@ -485,8 +504,37 @@
             $('#restaurantTable').DataTable({
                 pageLength: 25,
                 lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
-                order: [[3, 'desc']], // Sort by rating by default
-                responsive: true,
+                order: [[3, 'asc']], // Sort by tier by default (S -> A -> B -> C -> D)
+                responsive: {
+                    details: {
+                        type: 'column',
+                        target: 'tr'
+                    }
+                },
+                columnDefs: [
+                    { responsivePriority: 1, targets: 0 }, // Name - always show
+                    { responsivePriority: 2, targets: 3 }, // Tier - high priority
+                    { responsivePriority: 3, targets: 1 }, // Neighborhood
+                    { responsivePriority: 10001, targets: 5 }, // Notes - hide first
+                    { responsivePriority: 10002, targets: 4 }, // Price - hide second
+                    { responsivePriority: 10003, targets: 2 }, // Cuisine - hide third
+                    // Custom sorting for tier column
+                    {
+                        targets: 3,
+                        type: 'tier-sort',
+                        render: function(data, type) {
+                            if (type === 'sort') {
+                                // Extract tier letter from the HTML
+                                const tierMatch = data.match(/\[([SABCD])\]/);
+                                if (tierMatch) {
+                                    const tierOrder = {'S': 1, 'A': 2, 'B': 3, 'C': 4, 'D': 5};
+                                    return tierOrder[tierMatch[1]] || 6;
+                                }
+                            }
+                            return data;
+                        }
+                    }
+                ],
                 language: {
                     search: "Search restaurants:",
                     lengthMenu: "Show _MENU_ restaurants",
